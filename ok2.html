@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Alchemist — High Jewelry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blanco-puro: #FFFFFF;
+            --crema-suave: #FAF8F5;
+            --dorado-principal: #C5A059;
+            --dorado-oscuro: #9A7B38;
+            --dorado-brillo: #D4AF37;
+            --texto-oscuro: #1A1A1A;
+            --texto-suave: #666666;
+            --borde-dorado: rgba(197, 160, 89, 0.3);
+            
+            /* ESTILOS ADMIN */
+            --admin-bg-dark: #0B1E19;
+            --admin-card-bg: rgba(16, 42, 35, 0.85);
+            --admin-card-border: #185343;
+            --admin-neon: #10B981;
+            --admin-gold: #D4AF37;
+            --admin-text-white: #FFFFFF;
+            --admin-text-sub: #9CA3AF;
+
+            --borde-redondeado: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--crema-suave);
+            color: var(--texto-oscuro);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* BARRA SUPERIOR DE CONTACTO DANIELY HERNÁNDEZ */
+        .top-bar-contacto {
+            background: linear-gradient(90deg, #1A1A1A 0%, #2A2118 50%, #1A1A1A 100%);
+            color: var(--dorado-brillo);
+            font-size: 0.78rem;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .contacto-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contacto-info-item strong {
+            color: var(--blanco-puro);
+        }
+
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--borde-dorado);
+            box-shadow: 0 4px 20px rgba(197, 160, 89, 0.08);
+        }
+
+        .nombre-marca {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--dorado-oscuro);
+            letter-spacing: 3px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 0.4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .enlace {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-size: 0.78rem;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 0.55rem 0.9rem;
+            border-radius: 30px;
+            border: 1px solid transparent;
+            background: transparent;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .enlace:hover, .enlace.activo {
+            color: var(--blanco-puro);
+            background: linear-gradient(135deg, var(--dorado-principal), var(--dorado-oscuro));
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            border-color: var(--dorado-brillo);
+        }
+
+        .nav-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--dorado-brillo);
+        }
+
+        .seccion {
+            display: none !important;
+            padding: 3rem;
+            max-width: 1350px;
+            margin: 0 auto;
+            animation: aparicion 0.5s ease;
+        }
+
+        .seccion.activa {
+            display: block !important;
+        }
+
+        .titulo-seccion {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--dorado-oscuro);
+            margin-bottom: 2.5rem;
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--dorado-principal);
+            margin: 0.8rem auto 0;
+        }
+
+        /* BANNER HERO IMPACTANTE */
+        .hero-banner {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            border: 1px solid var(--borde-dorado);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(15,12,9,0.92) 0%, rgba(20,15,10,0.6) 60%, rgba(0,0,0,0.2) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            color: var(--blanco-puro);
+        }
+
+        .badge-oro {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(197, 160, 89, 0.2);
+            border: 1px solid var(--dorado-brillo);
+            color: var(--dorado-brillo);
+            border-radius: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .titulo-hero {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .titulo-hero span {
+            background: linear-gradient(135deg, #FFF, var(--dorado-brillo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitulo-hero {
+            font-size: 1.1rem;
+            color: #E2E8F0;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--borde-dorado);
+            border-radius: var(--borde-redondeado);
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--dorado-brillo);
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .feature-card h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--texto-oscuro);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--texto-suave);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .boton-dorado {
+            padding: 1rem 2.4rem;
+            background: linear-gradient(135deg, var(--dorado-principal), var(--dorado-oscuro));
+            color: var(--blanco-puro);
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .boton-dorado:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(197, 160, 89, 0.4);
+            background: linear-gradient(135deg, var(--dorado-brillo), var(--dorado-principal));
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .tarjeta-producto {
+            background: var(--blanco-puro);
+            border-radius: var(--borde-redondeado);
+            padding: 1.4rem;
+            text-align: center;
+            border: 1px solid var(--borde-dorado);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta-producto:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(197, 160, 89, 0.18);
+            border-color: var(--dorado-brillo);
+        }
+
+        .img-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .tarjeta-producto img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background-color: var(--crema-suave);
+            transition: transform 0.5s ease;
+        }
+
+        .tarjeta-producto:hover img {
+            transform: scale(1.08);
+        }
+
+        .btn-quickview {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            color: var(--texto-oscuro);
+            border: 1px solid var(--dorado-principal);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        .tarjeta-producto:hover .btn-quickview {
+            bottom: 15px;
+            opacity: 1;
+        }
+
+        .tarjeta-producto h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--texto-oscuro);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .desc-producto {
+            font-size: 0.82rem;
+            color: var(--texto-suave);
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+        }
+
+        .mat-producto {
+            font-size: 0.75rem;
+            color: var(--dorado-oscuro);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .precio {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dorado-oscuro);
+            margin: 0.5rem 0 1rem;
+        }
+
+        .tarjeta-cuenta {
+            background: var(--blanco-puro);
+            border-radius: var(--borde-redondeado);
+            padding: 3rem;
+            max-width: 580px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(197, 160, 89, 0.08);
+            border: 1px solid var(--borde-dorado);
+        }
+
+        .foto-perfil-marco {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--dorado-brillo), var(--dorado-oscuro));
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.25);
+        }
+
+        .foto-perfil {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--crema-suave);
+        }
+
+        .entrada {
+            width: 100%;
+            padding: 0.95rem 1.2rem;
+            margin-bottom: 1.2rem;
+            background: var(--crema-suave);
+            border: 1px solid var(--borde-dorado);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--texto-oscuro);
+            transition: all 0.3s;
+        }
+
+        .entrada:focus {
+            outline: none;
+            border-color: var(--dorado-oscuro);
+            background: var(--blanco-puro);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+        }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--blanco-puro);
+            padding: 1.2rem 1.8rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--borde-dorado);
+        }
+
+        .total-carrito {
+            text-align: right;
+            margin-top: 2rem;
+            padding: 1.8rem;
+            background: var(--blanco-puro);
+            border: 1px solid var(--borde-dorado);
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ESTILOS DEL PANEL ADMIN */
+        #admin {
+            background-color: var(--admin-bg-dark) !important;
+            color: var(--admin-text-white);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 1300px;
+            border: 1px solid var(--admin-card-border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .admin-top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            background: rgba(10, 30, 25, 0.9);
+            padding: 0.8rem;
+            border-radius: 14px;
+            border: 1px solid var(--admin-card-border);
+        }
+
+        .btn-admin-nav {
+            background: rgba(20, 60, 50, 0.6);
+            color: #E2E8F0;
+            border: 1px solid var(--admin-card-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-admin-nav:hover, .btn-admin-nav.activo {
+            background: var(--admin-neon);
+            color: #000;
+            border-color: var(--admin-neon);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .admin-dashboard-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .admin-card-main {
+            background: var(--admin-card-bg);
+            border: 1px solid var(--admin-card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-card-main h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--admin-text-white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .admin-card-main h2 span {
+            color: var(--admin-neon);
+        }
+
+        .admin-card-main p {
+            color: var(--admin-text-sub);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+        }
+
+        .admin-card-profile {
+            background: var(--admin-card-bg);
+            border: 1px solid var(--admin-card-border);
+            border-radius: 20px;
+            padding: 2.2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-avatar-frame {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--admin-neon), var(--admin-gold));
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+            margin-bottom: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-avatar-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .admin-avatar-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 50%;
+        }
+
+        .admin-avatar-frame:hover .admin-avatar-overlay {
+            opacity: 1;
+        }
+
+        .admin-profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--admin-text-white);
+            margin-bottom: 0.3rem;
+        }
+
+        .admin-profile-sub {
+            color: var(--admin-text-sub);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+        }
+
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .admin-stat-card {
+            background: var(--admin-card-bg);
+            border: 1px solid var(--admin-card-border);
+            border-radius: 18px;
+            padding: 1.6rem;
+            transition: all 0.3s;
+        }
+
+        .admin-stat-card:hover {
+            border-color: var(--admin-neon);
+            transform: translateY(-4px);
+        }
+
+        .admin-stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--admin-neon);
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+
+        .admin-stat-label {
+            color: var(--admin-text-white);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .oculto-elemento {
+            display: none !important;
+        }
+
+        @keyframes aparicion {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pie {
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-top: 5rem;
+            background: var(--blanco-puro);
+            border-top: 1px solid var(--borde-dorado);
+            color: var(--texto-suave);
+        }
+
+        @media (max-width: 900px) {
+            .top-bar-contacto { flex-direction: column; gap: 0.4rem; text-align: center; }
+            .hero-banner { padding: 2rem; min-height: 60vh; }
+            .titulo-hero { font-size: 2.5rem; }
+            .grid-features { grid-template-columns: 1fr; }
+            .admin-dashboard-layout { grid-template-columns: 1fr; }
+            .admin-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .barra-navegacion { flex-direction: column; gap: 1rem; padding: 1rem; }
+            .seccion { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR DE CONTACTO (DANIELY HERNÁNDEZ) -->
+    <div class="top-bar-contacto">
+        <div class="contacto-info-item">
+            <span>✨ Contacto Oficial:</span>
+            <strong>Daniely Hernández</strong>
+        </div>
+        <div class="contacto-info-item">
+            <span>✉️ Correo Electrónico:</span>
+            <strong>danielyh917@gmail.com</strong>
+        </div>
+        <div class="contacto-info-item">
+            <span>💎 Alta Joyería Artesanal en Oro 18k & Diamantes</span>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra-navegacion">
+        <h1 class="nombre-marca" id="logo-header" title="Aurora Alchemist">AURORA ALCHEMIST</h1>
+        <ul class="menu">
+            <li><button class="enlace activo" onclick="irA('inicio')">INICIO</button></li>
+            <li><button class="enlace" onclick="irA('anillos')">ANILLOS</button></li>
+            <li><button class="enlace" onclick="irA('pulseras')">PULSERAS</button></li>
+            <li><button class="enlace" onclick="irA('collares')">COLLARES</button></li>
+            <li><button class="enlace" onclick="irA('pendientes')">PENDIENTES</button></li>
+            <li><button class="enlace" onclick="irA('personalizada')">DISEÑO</button></li>
+            <li><button class="enlace" onclick="irA('contacto-seccion')">CONTACTO</button></li>
+            <li><button class="enlace" onclick="irA('carrito')">CARRITO (<span id="contador-carrito">0</span>)</button></li>
+            <li>
+                <button class="enlace" onclick="irA('cuenta')" id="btn-menu-cuenta">
+                    <img id="nav-user-img" src="" class="nav-avatar oculto-elemento" alt="User">
+                    <span id="nav-user-text">CUENTA</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- INICIO (HERO REDISEÑADO & LLAMATIVO) -->
+    <section id="inicio" class="seccion activa">
+        <div class="hero-banner">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="badge-oro">✦ COLECCIÓN EXCLUSIVA 2026 ✦</span>
+                <h2 class="titulo-hero">Elegancia Exquisita & <span>Brillo Eterno</span></h2>
+                <p class="subtitulo-hero">Cada gema cuenta una historia de alquimia artesanal. Piezas atemporales forjadas a mano en oro puro de 18k y gemas finas seleccionadas para destacar en tus momentos más memorables.</p>
+                <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+                    <button class="boton-dorado" onclick="irA('anillos')">EXPLORAR ANILLOS 💎</button>
+                    <button class="boton-dorado" style="background: rgba(255,255,255,0.15); border: 1px solid #FFF;" onclick="irA('personalizada')">SOLICITAR DISEÑO UNICO ✍️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRES TARJETAS DE CARACTERÍSTICAS -->
+        <div class="grid-features">
+            <div class="feature-card">
+                <span class="feature-icon">👑</span>
+                <h4>Materiales Fino Certificados</h4>
+                <p>Garantía de autenticidad en oro de 18 kilates, platino puro ley .950 y gemas 100% naturales.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔨</span>
+                <h4>Taller de Alta Joyería</h4>
+                <p>Diseños personalizados elaborados por maestros orfebres según las especificaciones del cliente.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📦</span>
+                <h4>Envío Asegurado</h4>
+                <p>Entregas directas en empaques blindados de lujo con certificado de gemología incluido.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section id="anillos" class="seccion">
+        <h2 class="titulo-seccion">ANILLOS DE ALTA GAMA</h2>
+        <div id="lista-anillos" class="grid-productos"></div>
+    </section>
+
+    <section id="pulseras" class="seccion">
+        <h2 class="titulo-seccion">PULSERAS & BRAZALETES</h2>
+        <div id="lista-pulseras" class="grid-productos"></div>
+    </section>
+
+    <section id="collares" class="seccion">
+        <h2 class="titulo-seccion">COLLARES & GARGANTILLAS</h2>
+        <div id="lista-collares" class="grid-productos"></div>
+    </section>
+
+    <section id="pendientes" class="seccion">
+        <h2 class="titulo-seccion">PENDIENTES & ARETES</h2>
+        <div id="lista-pendientes" class="grid-productos"></div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO EXPLICITA DE DANIELY HERNÁNDEZ -->
+    <section id="contacto-seccion" class="seccion">
+        <div class="tarjeta-cuenta" style="max-width: 650px;">
+            <p style="font-size: 0.75rem; letter-spacing: 2px; color: var(--dorado-oscuro); margin-bottom: 0.5rem;">ATENCIÓN PERSONALIZADA</p>
+            <h2 style="font-family: 'Cinzel', serif; color: var(--texto-oscuro); margin-bottom: 1.5rem;">CONTACTO OFICIAL</h2>
+            
+            <div style="background: var(--crema-suave); padding: 1.8rem; border-radius: 16px; border: 1px solid var(--borde-dorado); margin-bottom: 2rem; text-align: left;">
+                <p style="font-size: 0.95rem; margin-bottom: 0.8rem; color: var(--texto-oscuro);">
+                    <strong style="color: var(--dorado-oscuro);">Representante:</strong> Daniely Hernández
+                </p>
+                <p style="font-size: 0.95rem; margin-bottom: 0.8rem; color: var(--texto-oscuro);">
+                    <strong style="color: var(--dorado-oscuro);">Correo Electrónico:</strong> danielyh917@gmail.com
+                </p>
+                <p style="font-size: 0.85rem; color: var(--texto-suave); line-height: 1.6;">
+                    ¿Tienes dudas sobre nuestras colecciones y deseas cotizar una joya especial o quieres que personalice este sitio web a tu negocio? Puedes comunicarte directamente enviando un correo por gmail.
+                </p>
+            </div>
+
+            <form onsubmit="alert('✨ Si quieres que tu mensaje llegue a Daniely Hernández debes mandarle un correo por gmail o lo que uses uwu (danielyh917@gmail.com). Te responderemos pronto.'); event.preventDefault();">
+                <input type="text" placeholder="Tu nombre completo" class="entrada" required>
+                <input type="email" placeholder="Tu correo electrónico" class="entrada" required>
+                <textarea placeholder="Escribe tu consulta o mensaje..." rows="4" class="entrada" required></textarea>
+                <button type="submit" class="boton-dorado" style="width: 100%;">ENVIAR MENSAJE A SU CORREO ELECTRÓNICO</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DISEÑO PERSONALIZADO -->
+    <section id="personalizada" class="seccion">
+        <div class="tarjeta-cuenta" style="max-width: 600px;">
+            <h2 style="font-family: 'Cinzel', serif; color: var(--dorado-oscuro); margin-bottom: 0.5rem;">DISEÑA TU PIEZA ÚNICA</h2>
+            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1.8rem;">Envía tu visión para que nuestros maestros joyeros la elaboren a mano.</p>
+            
+            <form onsubmit="solicitarDisenoPersonalizado(event)">
+                <!-- CAMPOS DE IDENTIFICACIÓN DE USUARIO -->
+                <div style="text-align: left; margin-bottom: 0.5rem;">
+                    <label style="font-size: 0.75rem; color: var(--texto-suave); font-weight: 600;">TU NOMBRE:</label>
+                    <input type="text" id="diseno-autor-nombre" class="entrada" style="margin-top: 0.3rem;" placeholder="Tu Nombre Completo" required>
+                </div>
+
+                <div style="text-align: left; margin-bottom: 0.5rem;">
+                    <label style="font-size: 0.75rem; color: var(--texto-suave); font-weight: 600;">TU CORREO ELECTRÓNICO:</label>
+                    <input type="email" id="diseno-autor-email" class="entrada" style="margin-top: 0.3rem;" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <select class="entrada" id="diseno-tipo" required>
+                    <option value="">¿Qué tipo de joya deseas?</option>
+                    <option>Anillo Solitario / Compromiso</option>
+                    <option>Brazalete Personalizado</option>
+                    <option>Collar de Gemas Preciosas</option>
+                    <option>Pendientes Exclusivos</option>
+                </select>
+                
+                <select class="entrada" id="diseno-metal" required>
+                    <option value="">Selecciona el metal fino</option>
+                    <option>Oro Amarillo 18k</option>
+                    <option>Oro Blanco 18k</option>
+                    <option>Oro Rosa 18k</option>
+                    <option>Platino Puro</option>
+                </select>
+
+                <textarea id="diseno-detalles" placeholder="Detalles de la joya: gemas, grabado personalizado, medidas..." rows="4" class="entrada" required></textarea>
+                <button type="submit" class="boton-dorado" style="width: 100%;">ENVIAR SOLICITUD A TALLER</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="carrito" class="seccion">
+        <h2 class="titulo-seccion">TU CARRITO DE COMPRAS</h2>
+        <div id="contenido-carrito"></div>
+        <div class="total-carrito">
+            <div>
+                <span style="color: var(--texto-suave); font-size: 0.9rem;">Total Estimado:</span>
+                <strong style="font-size: 1.6rem; color: var(--dorado-oscuro); display: block;">$<span id="total">0.00</span></strong>
+            </div>
+            <button class="boton-dorado" onclick="procesarPago()">PROCESAR COMPRA</button>
+        </div>
+    </section>
+
+    <!-- CUENTA -->
+    <section id="cuenta" class="seccion">
+        <div id="pantalla-login" class="tarjeta-cuenta">
+            <p style="font-size: 0.75rem; letter-spacing: 2px; color: var(--dorado-oscuro); margin-bottom: 0.5rem;" id="subtitulo-auth">ACCESO CLIENTES</p>
+            <h2 id="titulo-auth" style="font-family: 'Cinzel', serif; color: var(--dorado-oscuro); margin-bottom: 1.5rem;">INICIAR SESIÓN</h2>
+            
+            <form onsubmit="guardarOIniciarSesion(event)">
+                <input type="text" id="user-nombre" placeholder="Nombre completo" class="entrada" required>
+                <input type="email" id="user-email" placeholder="Correo electrónico" class="entrada" required>
+                <input type="password" id="user-pass" placeholder="Contraseña" class="entrada" required>
+                
+                <div style="text-align: left; margin-bottom: 1.2rem;">
+                    <label style="font-size: 0.75rem; color: var(--texto-suave); font-weight: 600; display: block; margin-bottom: 0.4rem;">FOTO DE PERFIL (OPCIONAL)</label>
+                    <input type="file" id="user-foto-file" accept="image/*" class="entrada" style="padding: 0.6rem; font-size: 0.8rem;" onchange="procesarArchivoFoto(this)">
+                    <input type="url" id="user-foto-url" placeholder="O pega el enlace de tu foto (URL)" class="entrada" style="margin-bottom: 0;">
+                </div>
+
+                <button type="submit" class="boton-dorado" style="width: 100%; margin-top: 0.5rem;" id="btn-auth-submit">ENTRAR Y GUARDAR</button>
+            </form>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--texto-suave);">
+                <span id="texto-cambiar-auth">¿No tienes cuenta registrada?</span> 
+                <a href="#" style="color: var(--dorado-oscuro); font-weight: bold; text-decoration: none;" onclick="toggleModoAuth(event)" id="link-auth">Registrarse</a>
+            </p>
+        </div>
+
+        <div id="pantalla-perfil" class="tarjeta-cuenta oculto-elemento">
+            <p style="font-size: 0.75rem; letter-spacing: 2px; color: var(--dorado-oscuro); margin-bottom: 0.8rem;">SESIÓN ACTIVA</p>
+            <h2 id="perfil-nombre-header" style="font-size: 1.8rem; margin-bottom: 1.2rem; font-family: 'Cinzel', serif;">USUARIO</h2>
+            
+            <div class="foto-perfil-marco">
+                <img id="img-perfil-avatar" class="foto-perfil" alt="Perfil Avatar">
+            </div>
+
+            <div style="margin-bottom: 1rem; text-align: left;">
+                <label style="font-size: 0.75rem; color: var(--texto-suave); font-weight: 600;">NOMBRE GUARDADO</label>
+                <input type="text" id="perfil-input-nombre" class="entrada" style="margin-top:0.3rem;">
+            </div>
+
+            <div style="margin-bottom: 1rem; text-align: left;">
+                <label style="font-size: 0.75rem; color: var(--texto-suave); font-weight: 600;">CORREO ELECTRÓNICO</label>
+                <input type="email" id="perfil-input-email" class="entrada" style="margin-top:0.3rem;">
+            </div>
+
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label style="font-size: 0.75rem; color: var(--texto-suave); font-weight: 600;">CAMBIAR FOTO DE PERFIL</label>
+                <input type="file" accept="image/*" class="entrada" style="padding: 0.5rem; margin-top: 0.3rem;" onchange="procesarArchivoFotoPerfil(this)">
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button class="boton-dorado" style="flex: 1;" onclick="actualizarPerfilGuardado()">GUARDAR CAMBIOS</button>
+                <button class="boton-dorado" style="flex: 1; background: var(--texto-oscuro);" onclick="cerrarSesion()">CERRAR SESIÓN</button>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- PANEL ADMIN SECRETO REDISEÑADO -->
+    <section id="admin" class="seccion">
+        <div class="admin-top-nav">
+            <button class="btn-admin-nav activo" onclick="cambiarVistaAdmin('inicio')">🏠 Inicio</button>
+            <button class="btn-admin-nav" onclick="cambiarVistaAdmin('clientes')">👥 Clientes</button>
+            <button class="btn-admin-nav" onclick="cambiarVistaAdmin('articulos')">💎 Artículos</button>
+            <button class="btn-admin-nav" onclick="cambiarVistaAdmin('solicitudes')">💍 Solicitudes de Joyas</button>
+            <button class="btn-admin-nav" onclick="cambiarVistaAdmin('actividades')">⚡ Actividades del Sitio</button>
+            <button class="btn-admin-nav" style="margin-left: auto; background: #c0392b; border-color: #c0392b; color: white;" onclick="irA('inicio')">Salir</button>
+        </div>
+
+        <div id="admin-vista-inicio">
+            <div class="admin-dashboard-layout">
+                <div class="admin-card-main">
+                    <h2>Bienvenidos a <br><span>Aurora Alchemist</span></h2>
+                    <p>Sistema administrativo integral para gestionar clientes, inventario de piezas finas, solicitudes de diseño a medida e identificación de usuarios.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn-admin-nav activo" onclick="cambiarVistaAdmin('articulos')">+ Nuevo artículo</button>
+                        <button class="btn-admin-nav" onclick="cambiarVistaAdmin('solicitudes')">Ver solicitudes con datos de clientes</button>
+                    </div>
+                </div>
+
+                <div class="admin-card-profile">
+                    <div class="admin-avatar-frame" onclick="document.getElementById('admin-file-foto').click()" title="Haz clic para cambiar foto desde tu dispositivo">
+                        <img id="admin-foto-display" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Admin">
+                        <div class="admin-avatar-overlay">CAMBIAR FOTO</div>
+                    </div>
+                    
+                    <input type="file" id="admin-file-foto" accept="image/*" class="oculto-elemento" onchange="cambiarFotoAdminFile(this)">
+                    
+                    <h3 class="admin-profile-name" id="admin-nombre-display">La Esmeralda</h3>
+                    <p class="admin-profile-sub" id="admin-sub-display">Casa de Empeños • El Progreso, Yoro</p>
+                    
+                    <button class="btn-admin-nav" style="margin-top: 0.5rem; border-color: var(--admin-neon);" onclick="abrirModalEditarAdmin()">⚙️ Editar Nombre y Foto</button>
+                </div>
+            </div>
+
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="stat-clientes-num">0</div>
+                    <div class="admin-stat-label">Clientes</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="stat-articulos-num">16</div>
+                    <div class="admin-stat-label">Artículos</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="stat-solicitudes-num">0</div>
+                    <div class="admin-stat-label">Solicitudes de Joyas</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-number" id="stat-actividades-num">0</div>
+                    <div class="admin-stat-label">Actividades en el Sitio</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-vista-clientes" class="oculto-elemento" style="background: var(--admin-card-bg); padding: 2rem; border-radius: 18px; border: 1px solid var(--admin-card-border);">
+            <h3 style="color: var(--admin-neon); margin-bottom: 1.5rem; font-family: 'Cinzel', serif;">Clientes Registrados que han Iniciado Sesión</h3>
+            <div id="tabla-clientes-admin"></div>
+        </div>
+
+        <div id="admin-vista-articulos" class="oculto-elemento" style="background: var(--admin-card-bg); padding: 2rem; border-radius: 18px; border: 1px solid var(--admin-card-border);">
+            <h3 style="color: var(--admin-neon); margin-bottom: 1.5rem; font-family: 'Cinzel', serif;">Gestión del Catálogo de Joyas</h3>
+           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+    <input type="text" id="admin-nombre-prod" placeholder="Nombre de la Joya" class="entrada" style="background:#0B1E19; color:white; border-color:var(--admin-card-border);" required>
+    <input type="number" id="admin-precio-prod" placeholder="Precio ($ USD)" class="entrada" style="background:#0B1E19; color:white; border-color:var(--admin-card-border);" required>
+    <select id="admin-cat-prod" class="entrada" style="background:#0B1E19; color:white; border-color:var(--admin-card-border);">
+        <option value="Anillos">Anillos</option>
+        <option value="Pulseras">Pulseras</option>
+        <option value="Collares">Collares</option>
+        <option value="Pendientes">Pendientes</option>
+    </select>
+    
+    <!-- Opción para subir imagen local desde el dispositivo -->
+    <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+        <label style="font-size: 0.75rem; color: #AAA;">Imagen del producto:</label>
+        <input type="file" id="admin-file-prod" accept="image/*" class="entrada" style="background:#0B1E19; color:white; border-color:var(--admin-card-border); padding: 0.4rem;" onchange="convertirImagenProducto(this)">
+        <input type="hidden" id="admin-img-base64">
+        <input type="text" id="admin-img-prod" placeholder="O pega un enlace (URL)" class="entrada" style="background:#0B1E19; color:white; border-color:var(--admin-card-border);">
+    </div>
+</div>
+            <button class="btn-admin-nav activo" style="width:100%; justify-content:center; padding:0.9rem;" onclick="guardarNuevaJoyaAdmin()">+ Añadir Nueva Joya</button>
+            <div id="lista-articulos-admin" style="margin-top: 2rem;"></div>
+        </div>
+
+        <!-- VISTA DE SOLICITUDES CON DETALLES DEL USUARIO QUE LAS ENVIÓ -->
+        <div id="admin-vista-solicitudes" class="oculto-elemento" style="background: var(--admin-card-bg); padding: 2rem; border-radius: 18px; border: 1px solid var(--admin-card-border);">
+            <h3 style="color: var(--admin-neon); margin-bottom: 1.5rem; font-family: 'Cinzel', serif;">Solicitudes de Joyas Personalizadas (Con Datos del Cliente)</h3>
+            <div id="lista-solicitudes-admin"></div>
+        </div>
+
+        <div id="admin-vista-actividades" class="oculto-elemento" style="background: var(--admin-card-bg); padding: 2rem; border-radius: 18px; border: 1px solid var(--admin-card-border);">
+            <h3 style="color: var(--admin-neon); margin-bottom: 1.5rem; font-family: 'Cinzel', serif;">Registro de Actividades del Sitio Web</h3>
+            <div id="lista-actividades-admin"></div>
+        </div>
+    </section>
+
+    <!-- MODAL VISTA RÁPIDA DE JOYA -->
+    <div id="modal-quickview" class="modal-overlay oculto-elemento">
+        <div class="tarjeta-cuenta" style="max-width: 500px; padding: 2rem;">
+            <img id="quickview-img" src="" style="width: 100%; height: 260px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+            <h3 id="quickview-title" style="font-family: 'Cinzel', serif; color: var(--dorado-oscuro); margin-bottom: 0.5rem;"></h3>
+            <p id="quickview-desc" style="font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 0.5rem;"></p>
+            <p id="quickview-mat" style="font-size: 0.8rem; color: var(--dorado-oscuro); font-weight: bold; margin-bottom: 1rem;"></p>
+            <h4 id="quickview-price" style="font-size: 1.5rem; color: var(--texto-oscuro); margin-bottom: 1.5rem;"></h4>
+            <div style="display: flex; gap: 1rem;">
+                <button class="boton-dorado" id="quickview-add-btn" style="flex: 1;">AÑADIR AL CARRITO</button>
+                <button class="boton-dorado" style="flex: 1; background: var(--texto-oscuro);" onclick="cerrarQuickview()">CERRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR PERFIL ADMIN -->
+    <div id="modal-editar-admin" class="modal-overlay oculto-elemento">
+        <div class="tarjeta-cuenta" style="background: var(--admin-bg-dark); border-color: var(--admin-neon); color: white; width: 450px;">
+            <h3 style="color: var(--admin-neon); font-family: 'Cinzel', serif; margin-bottom: 1.2rem;">EDITAR PERFIL ADMIN</h3>
+            
+            <div style="text-align: left; margin-bottom: 1rem;">
+                <label style="font-size: 0.8rem; color: var(--admin-text-sub);">Nombre del Administrador:</label>
+                <input type="text" id="edit-admin-nombre" class="entrada" style="background:#102A23; color:white; border-color:var(--admin-card-border); margin-top:0.4rem;">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 1rem;">
+                <label style="font-size: 0.8rem; color: var(--admin-text-sub);">Subir foto desde tu dispositivo:</label>
+                <input type="file" id="edit-admin-file-modal" accept="image/*" class="entrada" style="background:#102A23; color:white; border-color:var(--admin-card-border); margin-top:0.4rem; padding: 0.5rem;" onchange="procesarFotoModalDispositivo(this)">
+            </div>
+
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+                <label style="font-size: 0.8rem; color: var(--admin-text-sub);">O pega un enlace de foto (URL):</label>
+                <input type="url" id="edit-admin-fotourl" placeholder="https://..." class="entrada" style="background:#102A23; color:white; border-color:var(--admin-card-border); margin-top:0.4rem;">
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-admin-nav activo" style="flex:1; justify-content:center;" onclick="guardarCambiosAdminPerfil()">Guardar</button>
+                <button class="btn-admin-nav" style="flex:1; justify-content:center; border-color:#c0392b; color:#c0392b;" onclick="cerrarModalEditarAdmin()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CLAVE ADMIN -->
+    <div id="modal-clave-admin" class="modal-overlay oculto-elemento">
+        <div class="tarjeta-cuenta" style="background: var(--admin-bg-dark); border-color: var(--admin-neon); color: white;">
+            <h3 style="color: var(--admin-neon); font-family: 'Cinzel', serif; margin-bottom: 1rem;">🔐 ACCESO SECRETO ADMIN</h3>
+            <p style="font-size: 0.85rem; color: #AAA; margin-bottom: 1.5rem;">Ingresa el código para acceder:</p>
+            <input type="password" id="codigo-secreto-input" placeholder="Código de acceso" class="entrada" style="background: #102A23; color: white; border-color: var(--admin-neon);">
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-admin-nav activo" style="flex:1; justify-content:center;" onclick="verificarClaveAdmin()">ENTRAR</button>
+                <button class="btn-admin-nav" style="flex:1; justify-content:center; border-color: #c0392b; color: #c0392b;" onclick="cerrarModalAdmin()">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">
+        © 2026 Aurora Alchemist High Jewelry. Todos los derechos reservados.<br>
+        <small style="color: var(--dorado-oscuro); margin-top: 0.5rem; display: block;">Contacto: Daniely Hernández — danielyh917@gmail.com</small>
+    </footer>
+
+    <script>
+        function crearSvgJoya(nombre, colorHex = "#C5A059") {
+            const rawSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400"><rect width="100%" height="100%" fill="#FAF8F5"/><circle cx="250" cy="180" r="85" fill="none" stroke="${colorHex}" stroke-width="5"/><polygon points="250,115 275,160 250,205 225,160" fill="${colorHex}" opacity="0.85"/><text x="50%" y="325" font-family="Cinzel, serif" font-size="20" font-weight="bold" fill="#1A1A1A" dominant-baseline="middle" text-anchor="middle">${nombre}</text><text x="50%" y="355" font-family="Montserrat, sans-serif" font-size="11" fill="#9A7B38" letter-spacing="3" dominant-baseline="middle" text-anchor="middle">AURORA ALCHEMIST</text></svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rawSvg)}`;
+        }
+
+        function crearSvgAvatar(iniciales) {
+            const rawSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="100%" height="100%" fill="#10B981"/><text x="50%" y="55%" font-family="Cinzel, serif" font-size="65" font-weight="bold" fill="#FFFFFF" dominant-baseline="middle" text-anchor="middle">${iniciales}</text></svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rawSvg)}`;
+        }
+
+        function reemplazarImagenFallida(img, titulo) {
+            img.onerror = null;
+            img.src = crearSvgJoya(titulo);
+        }
+
+        const productosIniciales = [
+            { id: 1, nombre: "Anillo Solitario Diamante", precio: 2850, categoria: "Anillos", descripcion: "Diamante central corte brillante sobre engaste de 4 uñas en oro blanco.", material: "✨ Oro Blanco 18k + Diamante 1.5ct", foto: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, nombre: "Anillo Esmeralda Real", precio: 3100, categoria: "Anillos", descripcion: "Esmeralda colombiana corte esmeralda con halos de diamantes brillantes.", material: "✨ Oro Amarillo 18k + Esmeralda 2.0ct", foto: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, nombre: "Anillo Zafiro Imperial", precio: 2450, categoria: "Anillos", descripcion: "Zafiro azul profundo flanqueado por diamantes corte trapecio.", material: "✨ Platino Ley .950 + Zafiro 2.2ct", foto: "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, nombre: "Anillo Rubí de Sangre", precio: 3300, categoria: "Anillos", descripcion: "Rubí birmano natural enmarcado en fina filigrana artesanal.", material: "✨ Oro Amarillo 18k + Rubí 1.8ct", foto: "https://images.unsplash.com/photo-1598560917505-59a3ad559071?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, nombre: "Brazalete Oro Blanco 18k", precio: 1850, categoria: "Pulseras", descripcion: "Brazalete rígido de diseño minimalista con broche de seguridad invisible.", material: "✨ Oro Blanco 18k Pulido a Espejo", foto: "https://images.unsplash.com/photo-1611591475113-d02242ef9e34?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, nombre: "Pulsera Rubíes & Diamantes", precio: 2900, categoria: "Pulseras", descripcion: "Secuencia continua de rubíes talla ovalada alternados con diamantes.", material: "✨ Oro Amarillo 18k + Rubíes 3.5ct Total", foto: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, nombre: "Brazalete Esmeraldas Fincas", precio: 3400, categoria: "Pulseras", descripcion: "Elegante pulsera articulada con incrustaciones de esmeraldas de talla fina.", material: "✨ Oro Blanco 18k + Esmeraldas", foto: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, nombre: "Pulsera Eslabón Dorado", precio: 1550, categoria: "Pulseras", descripcion: "Diseño moderno de eslabones entrelazados con acabado artesanal.", material: "✨ Oro Amarillo 18k Sólido", foto: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, nombre: "Collar Perla Australiana", precio: 1250, categoria: "Collares", descripcion: "Colgante con una perla cultivada del Mar del Sur de orientes iridiscentes.", material: "✨ Oro Amarillo 18k - Perla Australiana 11mm", foto: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, nombre: "Gargantilla Diamantes 5k", precio: 4800, categoria: "Collares", descripcion: "Pieza magistral de alta costura engastada con pavé continuo de diamantes.", material: "✨ Oro Blanco 18k - Diamantes 5.0ctw", foto: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, nombre: "Collar Zafiro de Noche", precio: 3900, categoria: "Collares", descripcion: "Medallón con zafiro corte lágrima con cadeneta de eslabones pulidos.", material: "✨ Platino Ley .950 - Zafiro Nocturno 2.5ct", foto: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, nombre: "Collar Sol de Oro & Ámbar", precio: 2100, categoria: "Collares", descripcion: "Inspirado en la luz matutina con un centro de ámbar báltico tallado.", material: "✨ Oro Amarillo 18k", foto: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, nombre: "Pendientes Zafiro Azul", precio: 1950, categoria: "Pendientes", descripcion: "Aretes colgantes de zafiro azul rodeados de un halo brillante.", material: "✨ Oro Blanco 18k + Zafiros", foto: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, nombre: "Pendientes Oro Rosa & Cristal", precio: 1100, categoria: "Pendientes", descripcion: "Diseño delicado y romántico en oro rosa de 18k.", material: "✨ Oro Rosa 18k", foto: "https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=600&q=80" },
+            { id: 15, nombre: "Aretes Diamante Gota", precio: 2750, categoria: "Pendientes", descripcion: "Gotas de luz en forma de diamante en engaste clásico.", material: "✨ Platino + Diamantes 1.2ct", foto: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, nombre: "Aretes Esmeralda & Pavé", precio: 3200, categoria: "Pendientes", descripcion: "Esmeraldas seleccionadas en corte gota con pavé de diamantes.", material: "✨ Oro Amarillo 18k + Esmeraldas", foto: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        let productos = JSON.parse(localStorage.getItem("aurora_joyas_final")) || productosIniciales;
+        localStorage.setItem("aurora_joyas_final", JSON.stringify(productos));
+
+        let carrito = JSON.parse(localStorage.getItem("aurora_carrito_final")) || [];
+        let usuarioActivo = JSON.parse(localStorage.getItem("aurora_usuario_final")) || null;
+        let clientesRegistrados = JSON.parse(localStorage.getItem("aurora_clientes_lista")) || [];
+        let solicitudesJoyas = JSON.parse(localStorage.getItem("aurora_solicitudes_joyas")) || [];
+        let registroActividades = JSON.parse(localStorage.getItem("aurora_actividades")) || [];
+
+        let perfilAdmin = JSON.parse(localStorage.getItem("aurora_admin_perfil")) || {
+            nombre: "La Esmeralda",
+            foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+        };
+
+        let tempFotoBase64 = "";
+        let tempFotoAdminModal = "";
+        let esModoRegistro = false;
+        const CODIGO_SECRETO = "AURORA2026";
+
+        function registrarActividad(descripcion) {
+            const fecha = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            registroActividades.unshift({ descripcion, hora: fecha });
+            localStorage.setItem("aurora_actividades", JSON.stringify(registroActividades));
+            actualizarEstadisticasAdmin();
+        }
+
+        function irA(seccionId) {
+            document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
+            const targetSec = document.getElementById(seccionId);
+            if (targetSec) targetSec.classList.add("activa");
+            document.querySelectorAll(".menu .enlace").forEach(b => b.classList.remove("activo"));
+            window.scrollTo(0, 0);
+        }
+
+        function renderizarProductos() {
+            const categorias = ["Anillos", "Pulseras", "Collares", "Pendientes"];
+            categorias.forEach(cat => {
+                const contenedor = document.getElementById(`lista-${cat.toLowerCase()}`);
+                if (!contenedor) return;
+                
+                const filtrados = productos.filter(p => p.categoria === cat);
+                contenedor.innerHTML = filtrados.map(p => `
+                    <div class="tarjeta-producto">
+                        <div>
+                            <div class="img-container">
+                                <img src="${p.foto}" alt="${p.nombre}" onerror="reemplazarImagenFallida(this, '${p.nombre}')">
+                                <button class="btn-quickview" onclick="abrirQuickview(${p.id})">🔍 VISTA RÁPIDA</button>
+                            </div>
+                            <h3>${p.nombre}</h3>
+                            <p class="desc-producto">${p.descripcion || ''}</p>
+                            <p class="mat-producto">${p.material || ''}</p>
+                        </div>
+                        <div>
+                            <p class="precio">$${p.precio.toFixed(2)}</p>
+                            <button class="boton-dorado" style="width:100%;" onclick="agregarAlCarrito(${p.id})">AÑADIR AL CARRITO</button>
+                        </div>
+                    </div>
+                `).join('');
+            });
+            actualizarEstadisticasAdmin();
+        }
+
+        function abrirQuickview(id) {
+            const item = productos.find(p => p.id === id);
+            if(!item) return;
+
+            document.getElementById("quickview-img").src = item.foto;
+            document.getElementById("quickview-title").textContent = item.nombre;
+            document.getElementById("quickview-desc").textContent = item.descripcion;
+            document.getElementById("quickview-mat").textContent = item.material;
+            document.getElementById("quickview-price").textContent = `$${item.precio.toFixed(2)}`;
+            
+            const btnAdd = document.getElementById("quickview-add-btn");
+            btnAdd.onclick = function() {
+                agregarAlCarrito(item.id);
+                cerrarQuickview();
+            };
+
+            document.getElementById("modal-quickview").classList.remove("oculto-elemento");
+        }
+
+        function cerrarQuickview() {
+            document.getElementById("modal-quickview").classList.add("oculto-elemento");
+        }
+
+        function agregarAlCarrito(id) {
+            const item = productos.find(p => p.id === id);
+            if(item) {
+                carrito.push(item);
+                actualizarCarrito();
+                registrarActividad(`Artículo "${item.nombre}" añadido al carrito.`);
+                alert(`✨ "${item.nombre}" añadido al carrito.`);
+            }
+        }
+
+        function actualizarCarrito() {
+            localStorage.setItem("aurora_carrito_final", JSON.stringify(carrito));
+            document.getElementById("contador-carrito").textContent = carrito.length;
+            
+            const cont = document.getElementById("contenido-carrito");
+            const totalEl = document.getElementById("total");
+            let total = 0;
+
+            if(!cont) return;
+
+            if(carrito.length === 0) {
+                cont.innerHTML = `<p style="text-align:center; color: var(--texto-suave); padding: 3rem;">Tu carrito está vacío.</p>`;
+            } else {
+                cont.innerHTML = carrito.map((item, index) => {
+                    total += item.precio;
+                    return `
+                        <div class="item-carrito">
+                            <div>
+                                <strong style="font-family: 'Cinzel', serif; color: var(--texto-oscuro);">${item.nombre}</strong><br>
+                                <small style="color:var(--texto-suave);">${item.categoria}</small>
+                            </div>
+                            <div style="display:flex; align-items:center; gap: 1.5rem;">
+                                <span style="font-weight:700; color:var(--dorado-oscuro);">$${item.precio.toFixed(2)}</span>
+                                <button style="background:none; border:none; color:#c0392b; cursor:pointer; font-weight:bold; font-size:1.2rem;" onclick="quitarDelCarrito(${index})">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            if(totalEl) totalEl.textContent = total.toFixed(2);
+        }
+
+        function quitarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        function procesarPago() {
+            if(carrito.length === 0) return alert("El carrito está vacío.");
+            registrarActividad(`Compra procesada por un valor total de $${document.getElementById("total").textContent}`);
+            alert("✨ ¡Gracias por tu compra! Tu pedido ha sido procesado exitosamente.");
+            carrito = [];
+            actualizarCarrito();
+        }
+
+        /* SOLICITUD DE DISEÑO QUE INCLUYE NOMBRE Y CORREO DEL CLIENTE */
+        function solicitarDisenoPersonalizado(e) {
+            e.preventDefault();
+            const autorNombre = document.getElementById("diseno-autor-nombre").value.trim();
+            const autorEmail = document.getElementById("diseno-autor-email").value.trim();
+            const tipo = document.getElementById("diseno-tipo").value;
+            const metal = document.getElementById("diseno-metal").value;
+            const detalles = document.getElementById("diseno-detalles").value;
+
+            solicitudesJoyas.unshift({ 
+                cliente: autorNombre,
+                email: autorEmail,
+                tipo, 
+                metal, 
+                detalles, 
+                fecha: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+            });
+            
+            localStorage.setItem("aurora_solicitudes_joyas", JSON.stringify(solicitudesJoyas));
+            
+            registrarActividad(`Nueva solicitud de diseño enviada por ${autorNombre} (${autorEmail}): ${tipo} en ${metal}`);
+            alert(`✨ Solicitud enviada exitosamente por ${autorNombre}. Nuestros orfebres revisarán los detalles.`);
+            
+            document.getElementById("diseno-tipo").value = "";
+            document.getElementById("diseno-metal").value = "";
+            document.getElementById("diseno-detalles").value = "";
+            actualizarEstadisticasAdmin();
+        }
+
+        function toggleModoAuth(e) {
+            e.preventDefault();
+            esModoRegistro = !esModoRegistro;
+            document.getElementById("titulo-auth").textContent = esModoRegistro ? "CREAR CUENTA" : "INICIAR SESIÓN";
+            document.getElementById("subtitulo-auth").textContent = esModoRegistro ? "NUEVO REGISTRO" : "ACCESO CLIENTES";
+            document.getElementById("btn-auth-submit").textContent = esModoRegistro ? "CREAR Y GUARDAR" : "ENTRAR Y GUARDAR";
+            document.getElementById("texto-cambiar-auth").textContent = esModoRegistro ? "¿Ya tienes una cuenta?" : "¿No tienes cuenta registrada?";
+            document.getElementById("link-auth").textContent = esModoRegistro ? "Iniciar Sesión" : "Registrarse";
+        }
+
+        function procesarArchivoFoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) { tempFotoBase64 = e.target.result; };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function procesarArchivoFotoPerfil(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (usuarioActivo) { 
+                        usuarioActivo.foto = e.target.result; 
+                        localStorage.setItem("aurora_usuario_final", JSON.stringify(usuarioActivo));
+                        cargarEstadoSesion();
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function guardarOIniciarSesion(e) {
+            e.preventDefault();
+            const nombre = document.getElementById("user-nombre").value.trim();
+            const email = document.getElementById("user-email").value.trim();
+            const fotoUrl = document.getElementById("user-foto-url").value.trim();
+
+            if(!nombre || !email) return alert("Por favor completa los datos.");
+
+            const iniciales = nombre.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const fotoFinal = tempFotoBase64 || fotoUrl || crearSvgAvatar(iniciales);
+
+            usuarioActivo = { nombre, email, foto: fotoFinal };
+            localStorage.setItem("aurora_usuario_final", JSON.stringify(usuarioActivo));
+
+            if (!clientesRegistrados.some(c => c.email === email)) {
+                clientesRegistrados.push(usuarioActivo);
+                localStorage.setItem("aurora_clientes_lista", JSON.stringify(clientesRegistrados));
+            }
+
+            registrarActividad(`Cliente inició sesión / se registró: ${nombre}`);
+
+            document.getElementById("user-pass").value = "";
+            document.getElementById("user-foto-url").value = "";
+            tempFotoBase64 = "";
+
+            cargarEstadoSesion();
+            actualizarEstadisticasAdmin();
+            alert(`✨ Bienvenido/a, ${nombre}. Tus datos han sido cargados.`);
+        }
+
+        function cargarEstadoSesion() {
+            const loginBox = document.getElementById("pantalla-login");
+            const perfilBox = document.getElementById("pantalla-perfil");
+            const navImg = document.getElementById("nav-user-img");
+            const navText = document.getElementById("nav-user-text");
+
+            if(usuarioActivo) {
+                loginBox.classList.add("oculto-elemento");
+                perfilBox.classList.remove("oculto-elemento");
+                
+                document.getElementById("perfil-nombre-header").textContent = usuarioActivo.nombre.toUpperCase();
+                document.getElementById("perfil-input-nombre").value = usuarioActivo.nombre;
+                document.getElementById("perfil-input-email").value = usuarioActivo.email;
+                document.getElementById("img-perfil-avatar").src = usuarioActivo.foto;
+
+                navImg.src = usuarioActivo.foto;
+                navImg.classList.remove("oculto-elemento");
+                navText.textContent = usuarioActivo.nombre.split(' ')[0].toUpperCase();
+
+                // Autocompletar formulario de diseño si hay usuario activo
+                if(document.getElementById("diseno-autor-nombre")) {
+                    document.getElementById("diseno-autor-nombre").value = usuarioActivo.nombre;
+                    document.getElementById("diseno-autor-email").value = usuarioActivo.email;
+                }
+            } else {
+                loginBox.classList.remove("oculto-elemento");
+                perfilBox.classList.add("oculto-elemento");
+                navImg.classList.add("oculto-elemento");
+                navText.textContent = "CUENTA";
+            }
+        }
+
+        function actualizarPerfilGuardado() {
+            const nuevoNombre = document.getElementById("perfil-input-nombre").value.trim();
+            const nuevoEmail = document.getElementById("perfil-input-email").value.trim();
+
+            if(!nuevoNombre || !nuevoEmail) return alert("Los campos no pueden estar vacíos.");
+
+            usuarioActivo.nombre = nuevoNombre;
+            usuarioActivo.email = nuevoEmail;
+
+            localStorage.setItem("aurora_usuario_final", JSON.stringify(usuarioActivo));
+            cargarEstadoSesion();
+            alert("✨ Cambios guardados en tu perfil.");
+        }
+
+        function cerrarSesion() {
+            usuarioActivo = null;
+            localStorage.removeItem("aurora_usuario_final");
+            cargarEstadoSesion();
+            alert("Sesión cerrada.");
+        }
+
+        // LÓGICA DE CONTROL DEL PANEL ADMIN
+        let clicsLogo = 0;
+        let timerLogo = null;
+
+        document.getElementById("logo-header").addEventListener("click", () => {
+            clicsLogo++;
+            clearTimeout(timerLogo);
+            if(clicsLogo >= 3) {
+                abrirModalAdmin();
+                clicsLogo = 0;
+            } else {
+                timerLogo = setTimeout(() => { clicsLogo = 0; }, 1000);
+            }
+        });
+
+        window.addEventListener("keydown", (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                e.preventDefault();
+                abrirModalAdmin();
+            }
+        });
+
+        function abrirModalAdmin() {
+            document.getElementById("modal-clave-admin").classList.remove("oculto-elemento");
+            document.getElementById("codigo-secreto-input").focus();
+        }
+
+        function cerrarModalAdmin() {
+            document.getElementById("modal-clave-admin").classList.add("oculto-elemento");
+            document.getElementById("codigo-secreto-input").value = "";
+        }
+
+        function verificarClaveAdmin() {
+            const val = document.getElementById("codigo-secreto-input").value.trim();
+            if (val === CODIGO_SECRETO) {
+                cerrarModalAdmin();
+                actualizarInterfazPerfilAdmin();
+                irA('admin');
+            } else {
+                alert("⚠️ Código secreto incorrecto.");
+            }
+        }
+
+        function actualizarInterfazPerfilAdmin() {
+            document.getElementById("admin-nombre-display").textContent = perfilAdmin.nombre;
+            document.getElementById("admin-foto-display").src = perfilAdmin.foto;
+            actualizarEstadisticasAdmin();
+        }
+
+        function actualizarEstadisticasAdmin() {
+            document.getElementById("stat-clientes-num").textContent = clientesRegistrados.length;
+            document.getElementById("stat-articulos-num").textContent = productos.length;
+            document.getElementById("stat-solicitudes-num").textContent = solicitudesJoyas.length;
+            document.getElementById("stat-actividades-num").textContent = registroActividades.length;
+        }
+
+        function cambiarVistaAdmin(vista) {
+            document.querySelectorAll(".admin-top-nav .btn-admin-nav").forEach(b => b.classList.remove("activo"));
+            event.target.classList.add("activo");
+
+            document.getElementById("admin-vista-inicio").classList.add("oculto-elemento");
+            document.getElementById("admin-vista-clientes").classList.add("oculto-elemento");
+            document.getElementById("admin-vista-articulos").classList.add("oculto-elemento");
+            document.getElementById("admin-vista-solicitudes").classList.add("oculto-elemento");
+            document.getElementById("admin-vista-actividades").classList.add("oculto-elemento");
+
+            if (vista === 'inicio') {
+                document.getElementById("admin-vista-inicio").classList.remove("oculto-elemento");
+            } else if (vista === 'clientes') {
+                document.getElementById("admin-vista-clientes").classList.remove("oculto-elemento");
+                renderizarClientesAdmin();
+            } else if (vista === 'articulos') {
+                document.getElementById("admin-vista-articulos").classList.remove("oculto-elemento");
+                renderizarArticulosAdmin();
+            } else if (vista === 'solicitudes') {
+                document.getElementById("admin-vista-solicitudes").classList.remove("oculto-elemento");
+                renderizarSolicitudesAdmin();
+            } else if (vista === 'actividades') {
+                document.getElementById("admin-vista-actividades").classList.remove("oculto-elemento");
+                renderizarActividadesAdmin();
+            }
+        }
+
+        function abrirModalEditarAdmin() {
+            document.getElementById("edit-admin-nombre").value = perfilAdmin.nombre;
+            document.getElementById("edit-admin-fotourl").value = perfilAdmin.foto.startsWith("data:") ? "" : perfilAdmin.foto;
+            tempFotoAdminModal = "";
+            document.getElementById("modal-editar-admin").classList.remove("oculto-elemento");
+        }
+
+        function cerrarModalEditarAdmin() {
+            document.getElementById("modal-editar-admin").classList.add("oculto-elemento");
+        }
+
+        function procesarFotoModalDispositivo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempFotoAdminModal = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function guardarCambiosAdminPerfil() {
+            const nom = document.getElementById("edit-admin-nombre").value.trim();
+            const url = document.getElementById("edit-admin-fotourl").value.trim();
+
+            if (nom) perfilAdmin.nombre = nom;
+            
+            if (tempFotoAdminModal) {
+                perfilAdmin.foto = tempFotoAdminModal;
+            } else if (url) {
+                perfilAdmin.foto = url;
+            }
+
+            localStorage.setItem("aurora_admin_perfil", JSON.stringify(perfilAdmin));
+            actualizarInterfazPerfilAdmin();
+            cerrarModalEditarAdmin();
+            alert("✨ Perfil de administrador actualizado.");
+        }
+
+        function cambiarFotoAdminFile(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    perfilAdmin.foto = e.target.result;
+                    localStorage.setItem("aurora_admin_perfil", JSON.stringify(perfilAdmin));
+                    actualizarInterfazPerfilAdmin();
+                    alert("✨ Foto de perfil de administrador actualizada.");
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function renderizarClientesAdmin() {
+            const cont = document.getElementById("tabla-clientes-admin");
+            if (clientesRegistrados.length === 0) {
+                cont.innerHTML = `<p style="color:var(--admin-text-sub);">No hay clientes registrados que hayan iniciado sesión aún.</p>`;
+                return;
+            }
+            cont.innerHTML = clientesRegistrados.map((c) => `
+                <div style="display:flex; align-items:center; gap: 1rem; padding: 0.8rem; border-bottom: 1px solid var(--admin-card-border);">
+                    <img src="${c.foto}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                    <div>
+                        <strong style="color:white; display:block;">${c.nombre}</strong>
+                        <small style="color:var(--admin-text-sub);">${c.email}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderizarArticulosAdmin() {
+            const cont = document.getElementById("lista-articulos-admin");
+            cont.innerHTML = productos.map(p => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.8rem 0; border-bottom: 1px solid var(--admin-card-border);">
+                    <div>
+                        <strong style="color:white;">${p.nombre}</strong>
+                        <span style="color:var(--admin-neon); font-size:0.85rem; margin-left:0.5rem;">(${p.categoria})</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:1rem;">
+                        <span style="color:var(--admin-neon);">$</span>
+                        <input type="number" value="${p.precio}" style="width:90px; padding:0.3rem; background:#0B1E19; color:white; border:1px solid var(--admin-card-border); border-radius:6px;" onchange="cambiarPrecioAdmin(${p.id}, this.value)">
+                        <button style="background:#c0392b; color:white; border:none; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer;" onclick="eliminarArticuloAdmin(${p.id})">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cambiarPrecioAdmin(id, val) {
+            const p = productos.find(x => x.id === id);
+            if(p) {
+                p.precio = parseFloat(val) || p.precio;
+                localStorage.setItem("aurora_joyas_final", JSON.stringify(productos));
+                renderizarProductos();
+            }
+        }
+
+        function eliminarArticuloAdmin(id) {
+            productos = productos.filter(p => p.id !== id);
+            localStorage.setItem("aurora_joyas_final", JSON.stringify(productos));
+            renderizarProductos();
+            renderizarArticulosAdmin();
+        }
+
+       // Variable global para guardar temporalmente la imagen cargada desde el dispositivo
+let imagenSeleccionadaBase64 = "";
+
+// Función que se ejecuta al seleccionar un archivo desde el dispositivo
+function convertirImagenProducto(input) {
+    const archivo = input.files[0];
+    if (archivo) {
+        const lector = new FileReader();
+        lector.onload = function(e) {
+            // Guardamos el resultado Base64 en la variable global
+            imagenSeleccionadaBase64 = e.target.result;
+        };
+        lector.readAsDataURL(archivo);
+    }
+}
+
+// Función para guardar el nuevo producto en la lista y en localStorage
+function guardarNuevaJoyaAdmin() {
+    const nombre = document.getElementById('admin-nombre-prod').value;
+    const precio = parseFloat(document.getElementById('admin-precio-prod').value);
+    const categoria = document.getElementById('admin-cat-prod').value;
+    const urlImagen = document.getElementById('admin-img-prod').value;
+
+    // Validación básica de campos vacíos
+    if (!nombre || isNaN(precio)) {
+        alert("Por favor completa el nombre y el precio del producto.");
+        return;
+    }
+
+    // Determinar la fuente de la imagen: la subida desde el dispositivo tiene prioridad sobre la URL
+    let fotoFinal = "";
+    if (imagenSeleccionadaBase64 !== "") {
+        fotoFinal = imagenSeleccionadaBase64;
+    } else if (urlImagen.trim() !== "") {
+        fotoFinal = urlImagen.trim();
+    } else {
+        // Imagen por defecto en caso de no proporcionar ninguna
+        fotoFinal = crearSvgJoya(nombre);
+    }
+
+    // Crear el nuevo objeto de joya
+    const nuevoProducto = {
+        id: Date.now(),
+        nombre: nombre,
+        precio: precio,
+        categoria: categoria,
+        descripcion: "Pieza fina elaborada artesanalmente.",
+        material: "✨ Oro y gemas certificadas",
+        foto: fotoFinal
+    };
+
+    // Agregar al arreglo de productos y actualizar localStorage
+    productos.push(nuevoProducto);
+    localStorage.setItem("aurora_joyas_final", JSON.stringify(productos));
+
+    // Limpiar los campos del formulario y restablecer la variable de la imagen
+    document.getElementById('admin-nombre-prod').value = "";
+    document.getElementById('admin-precio-prod').value = "";
+    document.getElementById('admin-img-prod').value = "";
+    document.getElementById('admin-file-prod').value = "";
+    imagenSeleccionadaBase64 = "";
+
+    // Actualizar la interfaz gráfica del catálogo
+    alert("¡Joya agregada con éxito!");
+    location.reload(); // Recarga para renderizar las listas actualizadas
+}
+
+        /* RENDERIZADO EN ADMIN DE SOLICITUDES CON DATOS DEL CLIENTE */
+        function renderizarSolicitudesAdmin() {
+            const cont = document.getElementById("lista-solicitudes-admin");
+            if(solicitudesJoyas.length === 0) {
+                cont.innerHTML = `<p style="color:var(--admin-text-sub);">No hay solicitudes de presupuesto recibidas.</p>`;
+                return;
+            }
+            cont.innerHTML = solicitudesJoyas.map(s => `
+                <div style="background:#0B1E19; padding: 1.4rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--admin-card-border);">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem; border-bottom:1px solid rgba(16, 185, 129, 0.2); padding-bottom:0.5rem;">
+                        <div>
+                            <strong style="color:var(--admin-neon); font-size:1.1rem;">👤 Cliente: ${s.cliente || "Anónimo"}</strong>
+                            <small style="color:var(--admin-gold); display:block; font-size:0.85rem;">✉️ ${s.email || "Sin correo"}</small>
+                        </div>
+                        <small style="color:var(--admin-text-sub);">${s.fecha}</small>
+                    </div>
+                    <p style="color:white; font-size:0.95rem; font-weight:600; margin-bottom:0.3rem;">Pieza Deseada: ${s.tipo} en ${s.metal}</p>
+                    <p style="color:var(--admin-text-sub); font-size:0.88rem; line-height:1.5;">${s.detalles}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderizarActividadesAdmin() {
+            const cont = document.getElementById("lista-actividades-admin");
+            if(registroActividades.length === 0) {
+                cont.innerHTML = `<p style="color:var(--admin-text-sub);">No hay registro de actividades por el momento.</p>`;
+                return;
+            }
+            cont.innerHTML = registroActividades.map(a => `
+                <div style="display:flex; justify-content:space-between; padding: 0.7rem 0; border-bottom: 1px solid var(--admin-card-border);">
+                    <span style="color:white; font-size:0.9rem;">${a.descripcion}</span>
+                    <small style="color:var(--admin-neon); font-weight:600;">${a.hora}</small>
+                </div>
+            `).join('');
+        }
+
+        // INICIALIZACIÓN
+        cargarEstadoSesion();
+        renderizarProductos();
+        actualizarCarrito();
+    </script>
+</body>
+</html>
